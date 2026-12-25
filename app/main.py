@@ -57,6 +57,15 @@ def create_app(db_path: str | None = None) -> FastAPI:
     app.include_router(eval_router.router)
     app.include_router(support.router)
 
+    @app.get("/", tags=["system"])
+    async def root() -> dict[str, str]:
+        return {
+            "service": "Tomato Live",
+            "status": "ok",
+            "docs": "/docs",
+            "health": "/health",
+        }
+
     @app.get("/health", tags=["system"])
     async def health() -> dict[str, object]:
         return {
